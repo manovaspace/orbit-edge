@@ -8,7 +8,7 @@ RUN git clone --depth=1 --branch "${REF}" https://github.com/manovaspace/orbit-n
 RUN go mod tidy \
 	&& CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /notifications ./cmd/notifications
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates
 WORKDIR /app
 COPY --from=builder /notifications /app/notifications
